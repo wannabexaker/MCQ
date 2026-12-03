@@ -578,9 +578,9 @@ async function downloadAppDockerBundleZip() {
   const composeText = (await tryFetchText("docker-compose.yml")) ?? t.compose;
   const dockerignoreText = (await tryFetchText(".dockerignore")) ?? t.dockerignore;
   const nginxConfText = (await tryFetchText("nginx.conf")) ?? t.nginxConf;
-  const dockerReadmeText = (await tryFetchText("README_DOCKER.md")) ?? t.readme;
-  const manualText = (await tryFetchText("DOCKER_MANUAL_TEMPLATES.md")) ?? t.manual;
-  const localReadmeText = (await tryFetchText("README_LOCAL_SERVER.md")) ?? local.readme;
+  const dockerReadmeText = (await tryFetchText("docs/DOCKER.md")) ?? t.readme;
+  const manualText = (await tryFetchText("docs/DOCKER_MANUAL_TEMPLATES.md")) ?? t.manual;
+  const localReadmeText = (await tryFetchText("docs/LOCAL_SERVER.md")) ?? local.readme;
   const localPs1Text = (await tryFetchText("start_server.ps1")) ?? local.ps1;
   const localBatText = (await tryFetchText("start_server.bat")) ?? local.bat;
 

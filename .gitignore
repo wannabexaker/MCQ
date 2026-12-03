@@ -42,10 +42,6 @@ desktop.ini
 .claude/*
 !.claude/skills/
 
-# Local analysis caches (readme-identity / repo-hygiene skills — never commit)
-docs/
-Docs/
-
 # Logs / temp
 *.log
 logs/

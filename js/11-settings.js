@@ -507,8 +507,8 @@ settingsDockerDownloadAll?.addEventListener("click", async () => {
   const composeText = (await tryFetchText("docker-compose.yml")) ?? t.compose;
   const dockerignoreText = (await tryFetchText(".dockerignore")) ?? t.dockerignore;
   const nginxConfText = (await tryFetchText("nginx.conf")) ?? t.nginxConf;
-  const dockerReadmeText = (await tryFetchText("README_DOCKER.md")) ?? t.readme;
-  const manualText = (await tryFetchText("DOCKER_MANUAL_TEMPLATES.md")) ?? t.manual;
+  const dockerReadmeText = (await tryFetchText("docs/DOCKER.md")) ?? t.readme;
+  const manualText = (await tryFetchText("docs/DOCKER_MANUAL_TEMPLATES.md")) ?? t.manual;
 
   downloadZip("docker-files.zip", [
     { name: "README_FIRST.txt", text: t.readmeFirst },
@@ -545,8 +545,8 @@ settingsLocalServerDownloadScripts?.addEventListener("click", () => {
 });
 
 settingsOpenSetupGuide?.addEventListener("click", async () => {
-  const docker = await tryFetchText("README_DOCKER.md");
-  const local = await tryFetchText("README_LOCAL_SERVER.md");
+  const docker = await tryFetchText("docs/DOCKER.md");
+  const local = await tryFetchText("docs/LOCAL_SERVER.md");
   const extra = `# Project Notes
 
 - Recommended: run via Docker or a local server (Python) so q_*.json can be loaded.

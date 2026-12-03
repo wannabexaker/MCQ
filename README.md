@@ -137,7 +137,7 @@ Single-page web app. No framework, no build step. App code lives in `js/` as **2
 
 ## Installation
 
-Webpage requires only a static HTTP server. The Android APK build additionally needs Node.js, a JDK, and the Android SDK.
+Webpage requires only a static HTTP server. The Android APK build additionally needs Node.js, a JDK, and the Android SDK. Step-by-step guides: [Docker](docs/DOCKER.md), [local server](docs/LOCAL_SERVER.md).
 
 ```bash
 git clone https://github.com/wannabexaker/mcq.git
@@ -250,6 +250,7 @@ mcq/
 ├── q_cs01..08.json          — 8 C# sets, 15 questions each
 ├── q_RosenCh*.json          — 2 hidden Philosophy of Social Science sets (Rosenberg)
 ├── images/                  — favicon (192px), icon-512, side banner, game-over splash
+├── docs/                    — Docker and local-server guides (also packed into the Docker bundle export)
 ├── tests/
 │   ├── validate-questions.mjs   — schema/parity validation of all banks
 │   ├── validate-assessments.mjs — assessment data/scoring/codec validation
