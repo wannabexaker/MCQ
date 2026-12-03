@@ -4,9 +4,9 @@
 [![Build APK](https://github.com/wannabexaker/MCQ/actions/workflows/build-apk.yml/badge.svg)](https://github.com/wannabexaker/MCQ/actions/workflows/build-apk.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 
-Multiple-choice quiz engine with 21 bundled bilingual question banks, user-supplied JSON imports, offline storage, and an Android APK wrapper.
+Multiple-choice quiz engine with bilingual question banks, JSON imports, offline storage, and an Android APK wrapper
 
-**Live:** https://wannabexaker.github.io/mcq-trainer/
+Live: https://wannabexaker.github.io/mcq-trainer/
 
 ## Overview
 
@@ -15,36 +15,32 @@ Opens on a landing page with pickable question sets, validates every bank agains
 ## Features
 
 ### Content
-- **21 bundled question sets** (417 questions), all bilingual EN/ΕΛ:
-  - Networking, Cybersecurity, IT General (30 Q each), Demo (12 Q)
-  - **SQL01–07**: basics, JOINs & subqueries, GROUP BY/aggregates, string & date functions, transactions & ACID, indexes & performance, CTEs & window functions (15 Q each)
-  - **CS01–08 (C#)**: types & control flow, OOP, null handling, collections, LINQ & lambdas, strings & StringBuilder, ADO.NET, exceptions & async/await (15 Q each)
-  - Rosenberg, Philosophy of Social Science ×2 (Ch 1-4: 40 Q, Ch 6-14: 50 Q) — hidden; surface via the landing search (e.g. `rosen`)
+- **21 bundled question sets**, all bilingual EN/ΕΛ — Networking, Cybersecurity, IT General, a demo, 7 SQL sets (basics through CTEs/window functions), 8 C# sets (types through async/await), and 2 hidden Rosenberg sets reachable via the landing search
 - **EL/EN question language toggle** (topbar + mobile menu, persisted) — UI stays English, question and choice text switches
 - Per-question optional `image`, `image_answers`, and `code` fields rendered in the card
-- **Answers are not guessable from the options' form**: in every bank the correct option is rarely the longest one and correct answers are spread evenly across A/B/C/D (enforced in CI, see Quality)
+- **Answers are not guessable from the options' form**: the correct option is rarely the longest and correct answers spread evenly across positions, enforced in CI
 
 ### Assessments (special section)
-- **Four self-tests** behind the 🎯 topbar button and a landing-page card — a parallel track to the quiz engine with a sequential one-question-at-a-time flow, progress bar, skip & return (clickable dot strip), autosave/resume, and rich explained results:
-  - **IQ Test** — 20 original ICAR-style items (4 domains × 5 difficulties; matrix/spatial items use inline-SVG stimuli and visual answer tiles) → reliability-shrunk IQ estimate band on a bell curve (honest 60-140 clamp), per-domain percentiles, strengths/weaknesses with concrete guidance
-  - **Analytical Thinking Test** — 25 logic items (deduction, patterns, syllogisms, critical thinking, trap puzzles) → 7 named bands (Chaotic Thinker → Mastermind Intelligence) on a band ladder, an estimated population percentile, plus per-area notes
-  - **Sexuality Spectrum** — 28 Likert statements mapping six attraction dimensions (same/other-gender attraction, intensity, bond-dependence, gender-irrelevance, fluidity — inspired by the Kinsey scale, Klein grid and asexuality research) → a 2D attraction map, a Kinsey-style position, and one of 10 spectrum regions (heterosexual → bisexual/pansexual → homosexual, plus the asexual spectrum: ace/gray-ace/demisexual and questioning) with lean/fluidity/romantic-orientation qualifiers; framed explicitly as a mirror of the answers, never a verdict — only the person can name their identity
-  - **Dark Triad (SD-3 style)** — 27 Likert statements (no right answers) → narcissism / Machiavellianism / psychopathy radar, each trait scored 0–100% with population-anchored 5-level grades (Very low → Very high — 'Moderate' means near the average person for THAT trait), and one of **13 named archetypes** (gentle → moderate → dark) with fictional examples and a cognitive-tendency note
-- Fully bilingual EN/ΕΛ — items, UI labels and result texts all switch with the existing language toggle
-- **Shareable results** via a compact `?ar=` URL payload (aggregates only, never per-item answers); opening a share link renders a read-only result and writes nothing to storage
-- **Save any result as a designed PNG image or a real one-page PDF** — generated fully client-side from a themed SVG card (canvas rasterization + a hand-built minimal PDF writer, zero dependencies)
+- **Four self-tests** behind the `Assessments` entry (topbar menu and landing card), each a sequential one-question-at-a-time flow with progress bar, skip and return, autosave/resume, and rich explained results:
+  - **IQ Test** — 20 original ICAR-style items across 4 domains with inline-SVG stimuli, scoring to a reliability-shrunk IQ band on a bell curve with per-domain percentiles and guidance
+  - **Analytical Thinking Test** — 25 logic items scoring to 7 named bands (Chaotic Thinker through Mastermind Intelligence) on a band ladder, with an estimated population percentile and per-area notes
+  - **Sexuality Spectrum** — 28 Likert items over six attraction dimensions, mapping to a 2D attraction map, a Kinsey-style position and 1 of 10 spectrum regions, framed as a mirror of the answers rather than a verdict
+  - **Dark Triad (SD-3 style)** — 27 Likert items scoring each trait 0–100% with population-anchored 5-level grades and 1 of 13 named archetypes with fictional examples
+- Fully bilingual EN/ΕΛ — items, UI labels and result texts follow the app's language toggle
+- **Shareable results** via a compact `?ar=` URL payload carrying aggregates only; a share link renders read-only and writes nothing to storage
+- **Save any result as a designed PNG image or a one-page PDF**, generated fully client-side from a themed SVG card with zero dependencies
 - Honest scoring: disclosed model assumptions, clamped estimates, a limitations box on every result screen, a persistent "not a clinical assessment" disclaimer, and ICAR-format + SD3 (Jones & Paulhus, 2014) attributions
 - Results and in-progress sessions persist locally (`assessments-*-v1` keys) and are wiped by Settings → Clear all data
-- Assessment data lives in `js/12–14` and `js/21` as JS constants — **not** `q_*.json` — so the quiz import/validation pipeline is completely untouched
+- Assessment data lives in JS constants rather than `q_*.json`, so the quiz import/validation pipeline is untouched
 
 ### Quiz engine
-- Landing page with tag search; each set is a card with Load / **Share** / Download actions; the 7 SQL and 8 C# sets sit in two collapsible **folders** with a preview (description, set/question count, chips of the sets inside); search opens the folders that match
-- **My MCQ folder**: every set the user imports or generates lands in their own folder on the landing page, with Open / Export / Delete (empty state offers Import and the AI prompt)
-- **Breadcrumb navigation**, sticky under the topbar and aligned with the content: `🏠 Home › SQL › JOINs & Subqueries`, `🏠 Home › Assessments › IQ Test`; every crumb but the last is clickable, `Home` returns to the landing page from anywhere (a folder crumb reopens that folder) and Back still returns to where you were
-- **Clean, shareable deep links (hash routing)** — every test has its own tidy `#hash` URL, no `?query`: assessments are `#iq` / `#analytical` / `#dark-triad` / `#spectrum` (`#assessments` = the hub), question sets are `#sql01` / `#cs02` / `#networking` (etc.). Opening a link drops a visitor straight into that test (assessment links start it; set links show only that set, isolated); the address bar always tracks the active test so it is ready to copy; each hub/landing card has a 🔗 Share button (Web Share where available, clipboard + toast otherwise); and the browser **Back** button walks the natural stack (test → hub/picker → quiz) instead of leaving the site
+- Landing page with tag search; each set card offers Load / Share / Download, and the SQL and C# sets sit in collapsible folders with description, counts and chips
+- **My MCQ folder**: imported and generated sets land in the user's own landing-page folder with Open / Export / Delete
+- **Breadcrumb navigation** (`Home › SQL › JOINs & Subqueries`), sticky under the topbar; every crumb but the last is clickable and the `Home` crumb returns to the landing page from anywhere
+- **Clean-hash deep links**: every test has its own URL (`#iq`, `#analytical`, `#dark-triad`, `#spectrum`, `#sql01`, …), each hub and landing card has a `Share` button, the address bar tracks the active test, and browser Back walks the natural stack
 - Schema validation on import with per-question error reporting
 - Duplicate detection by normalized text and Jaccard similarity across all loaded sets
-- Exam mode and God mode — reveal actions are blocked *and* visually disabled
+- Exam mode and God mode — reveal actions are blocked and visually disabled
 - Practice mode: filter to questions wrong once, or wrong twice
 - Per-question stats (attempts/correct/wrong/lastAt) and test history of the last 10 runs
 - Source and category filters; categories derived from boolean tags on each question
@@ -52,7 +48,7 @@ Opens on a landing page with pickable question sets, validates every bank agains
 - Timer panel and widgets, draggable with persisted position
 
 ### Accessibility
-- **Full keyboard support on answers**: every choice is a focusable `radio` in a labelled `radiogroup`; Tab to reach, arrow keys cycle with wrap-around, Enter/Space selects, `aria-checked` tracks state (including restored progress)
+- **Full keyboard support on answers**: every choice is a focusable `radio` in a labelled `radiogroup` with arrow-key cycling, Enter/Space selection and `aria-checked` state tracking
 - Theme-colored `:focus-visible` ring; all controls carry `aria-label`s
 
 ### Import & export
@@ -62,21 +58,21 @@ Opens on a landing page with pickable question sets, validates every bank agains
 - Docker-bundle export: downloads the whole app + loaded banks as a ready-to-serve zip
 
 ### Platform
-- **Topbar**: title and score on the left, a small discreet toolbar on the right (in-house SVG icons, `js/00-icons.js`). Always visible: the things used all the time — Shuffle questions, Shuffle answers, EL/EN, Show answers. Everything else sits in the **⋯ menu** in three sections: Test (Exam mode, God mode, Timer & widgets, Reset progress), Content (Sources, Assessments), Display (Theme). Active modes show an `ON` tag in the menu, a dot on ⋯ and a chip next to the score (`EXAM`, `GOD`). The arrow collapses the toolbar to a completely clean topbar. The mobile ☰ menu uses the same order and sections
+- **Discreet topbar**: the always-used controls stay visible (Shuffle questions, Shuffle answers, EL/EN, Show answers) and everything else sits in the three-dot menu under Test / Content / Display sections, with `ON` tags, a dot on the menu button and score chips (`EXAM`, `GOD`) for active modes; the mobile hamburger menu mirrors the same sections
 - Three themes (`dark`, `light`, `gay`), CSS-variable based — the third one is an easter egg with a fleeing "No" button (Esc ×3 always returns to dark)
-- **Guarded storage**: all `localStorage` access goes through a wrapper with an in-memory fallback, so private browsing modes and quota errors never crash the app; a corrupt saved-progress value is set aside (`quiz-progress-corrupt-backup`) instead of blanking the page
+- **Guarded storage**: all `localStorage` access goes through a wrapper with an in-memory fallback, and a corrupt saved-progress value is set aside (`quiz-progress-corrupt-backup`) instead of blanking the page
 - Service worker (cache `mcq-v20`): network-first app shell and question files, cache-first images; installable PWA
 - Open Graph + Twitter card meta for link previews
-- Optimized assets: ~140 KB of images on page load (512px icon loads only on PWA install)
-- Docker image (nginx, ships the service worker + manifest so the PWA works there too) for production hosting; one-command local server scripts for Windows
+- ~140 KB of images on page load; the 512px icon loads only on PWA install
+- Docker image (nginx, ships the service worker and manifest so the PWA works there too) plus one-command local server scripts for Windows
 - Capacitor 6 Android wrapper that bundles assets into the APK; no network needed at runtime
 
 ### Quality
 - **CI on every push/PR** (GitHub Actions): syntax check, question-bank validation, assessment-data validation, headless E2E smoke test
-- `tests/validate-questions.mjs` — validation of all `q_*.json`: schema, `correctIndex` range, required Greek (`question_el`/`choices_el`) with EN/EL parity, sequential numbering, single category tag, and guessability limits per bank (correct option strictly longest in ≤30% of questions, in EN and in EL; never 2× longer than every wrong option; each answer position holds 10–40% of correct answers)
-- `.claude/skills/mcq-questions/SKILL.md` — the authoring rules behind those checks, loaded by Claude Code when writing or editing questions; the in-app AI prompt carries the same rules
-- `tests/validate-assessments.mjs` — assessment data + scoring validation (item counts per domain/trait, SVG safety, bilingual completeness, reverse-key structure, band coverage, archetype table, scoring sanity, share-codec round-trips)
-- `tests/smoke.mjs` — self-contained E2E: serves the app GitHub-Pages-style (no directory listing) and drives headless Chrome over CDP with real input events; covers landing, search, set loading, scoring, keyboard access, exam mode, language toggle, the assessments section (hub, full run, resume, exit, shared links), the clean-hash deep-links (assessments #iq/#analytical/#dark-triad/#spectrum + sets #sql01…, Back/Forward, Share), the SQL/C#/My MCQ folders and breadcrumb navigation (Home from a test, folder crumb, custom sets, Back), the topbar ⋯ menu (open/close, active-mode dot and chip, no overlap with the score, clean collapse), recovery from corrupt saved progress, refresh of stale stored copies of bundled sets, and console-error hygiene
+- `tests/validate-questions.mjs` — schema, required Greek with EN/EL parity, sequential numbering, category tags, and per-bank guessability limits for all `q_*.json`
+- `.claude/skills/mcq-questions/SKILL.md` — the authoring rules behind those checks, loaded by Claude Code when editing questions; the in-app AI prompt carries the same rules
+- `tests/validate-assessments.mjs` — assessment item counts, SVG safety, bilingual completeness, reverse keys, band coverage, scoring sanity and share-codec round-trips
+- `tests/smoke.mjs` — self-contained E2E driving headless Chrome over CDP: quiz flows, the assessments section, clean-hash deep links, folders and breadcrumbs, the topbar menu, corrupt-progress recovery, stale-set refresh and console-error hygiene
 
 ## Architecture
 
@@ -108,7 +104,7 @@ Single-page web app. No framework, no build step. App code lives in `js/` as **2
 | `js/17-assess-results.js` | Rich results screens per test (hero, charts, explanations, limitations, actions) |
 | `js/18-assess-engine.js` | Assessments state machine: hub, sequential runner, sessions, mode toggle, share boot |
 | `js/19-assess-export.js` | Result export: themed SVG card → PNG (canvas) and one-page PDF (hand-built, zero deps) |
-| `js/22-breadcrumb.js` | Breadcrumb bar (`🏠 Home › section › item`), refreshed after every render of `#quiz` |
+| `js/22-breadcrumb.js` | Breadcrumb bar (`Home › section › item`), refreshed after every render of `#quiz` |
 | `js/20-share-links.js` | Clean-hash share links for assessments **and** sets: `#iq`/`#analytical`/`#dark-triad`, `#sql01`… ; Share buttons, URL sync, Back/Forward history (additive; wraps nav functions, no body edits) |
 | `style.css` | Theming via CSS variables, layout, modals, welcome grid, focus styles |
 | `sw.js` | Service worker — network-first shell + questions, cache-first images |
@@ -237,7 +233,7 @@ File name must match `q_*.json`. Root must be a JSON array. See `questions_templ
 
 ## Project Structure
 
-```
+```text
 mcq/
 ├── index.html               — DOM, modals, PWA/social meta, ordered script tags
 ├── js/                      — app code, 23 ordered files (00 icons, 01–11 quiz, 12–19 + 21 assessments, 20 share links, 22 breadcrumb)
@@ -289,4 +285,4 @@ mcq/
 
 ## License
 
-MIT
+MIT — see [LICENSE](LICENSE)
