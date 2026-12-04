@@ -38,9 +38,8 @@ desktop.ini
 # Editor extension hooks (VS Code Java upgrade, etc.)
 .github/java-upgrade/
 
-# Claude Code agent local config (per-user); project skills are shared
-.claude/*
-!.claude/skills/
+# Claude Code agent local config and skills (kept on disk, never published)
+.claude/
 
 # Logs / temp
 *.log

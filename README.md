@@ -70,7 +70,6 @@ Opens on a landing page with pickable question sets, validates every bank agains
 ### Quality
 - **CI on every push/PR** (GitHub Actions): syntax check, question-bank validation, assessment-data validation, headless E2E smoke test
 - `tests/validate-questions.mjs` — schema, required Greek with EN/EL parity, sequential numbering, category tags, and per-bank guessability limits for all `q_*.json`
-- `.claude/skills/mcq-questions/SKILL.md` — the authoring rules behind those checks, loaded by Claude Code when editing questions; the in-app AI prompt carries the same rules
 - `tests/validate-assessments.mjs` — assessment item counts, SVG safety, bilingual completeness, reverse keys, band coverage, scoring sanity and share-codec round-trips
 - `tests/smoke.mjs` — self-contained E2E driving headless Chrome over CDP: quiz flows, the assessments section, clean-hash deep links, folders and breadcrumbs, the topbar menu, corrupt-progress recovery, stale-set refresh and console-error hygiene
 
@@ -108,7 +107,6 @@ Single-page web app. No framework, no build step. App code lives in `js/` as **2
 | `js/20-share-links.js` | Clean-hash share links for assessments **and** sets: `#iq`/`#analytical`/`#dark-triad`, `#sql01`… ; Share buttons, URL sync, Back/Forward history (additive; wraps nav functions, no body edits) |
 | `style.css` | Theming via CSS variables, layout, modals, welcome grid, focus styles |
 | `sw.js` | Service worker — network-first shell + questions, cache-first images |
-| `.claude/skills/mcq-questions/` | Question-authoring rules for Claude Code (bilingual, unguessable options) |
 | `manifest.json` | PWA manifest (192px + 512px icons, theme, standalone display) |
 | `sources_index.json` | **Kept empty on purpose** — populating it auto-loads every set and skips the landing page; bundled sets are registered in `BUNDLED_SETS` (`js/07-quiz.js`) instead |
 | `questions_template.json` | Documented template for new question files |
@@ -229,7 +227,7 @@ Optional:
 - `code` — code snippet shown as a code block under the question
 - `image`, `image_answers` — relative paths to images shown under the question and the answers
 
-File name must match `q_*.json`. Root must be a JSON array. See `questions_template.json` for the full annotated example. To ship a new set as a landing-page card, add an entry to `BUNDLED_SETS` in `js/07-quiz.js` — do **not** add it to `sources_index.json` (see Components). Bundled banks must also pass the guessability rules in `.claude/skills/mcq-questions/SKILL.md` (`node tests/validate-questions.mjs` reports each violation).
+File name must match `q_*.json`. Root must be a JSON array. See `questions_template.json` for the full annotated example. To ship a new set as a landing-page card, add an entry to `BUNDLED_SETS` in `js/07-quiz.js` — do **not** add it to `sources_index.json` (see Components). Bundled banks must also pass the guessability rules (`node tests/validate-questions.mjs` reports each violation).
 
 ## Project Structure
 
@@ -255,7 +253,6 @@ mcq/
 │   ├── validate-questions.mjs   — schema/parity validation of all banks
 │   ├── validate-assessments.mjs — assessment data/scoring/codec validation
 │   └── smoke.mjs                — headless E2E via Chrome DevTools Protocol
-├── .claude/skills/          — mcq-questions: authoring rules for question banks
 ├── .github/workflows/
 │   ├── ci.yml               — syntax check + validators + smoke on push/PR
 │   ├── build-apk.yml        — debug APK artifact on push to main
